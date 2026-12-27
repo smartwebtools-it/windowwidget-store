@@ -1,10 +1,10 @@
 """Widget Store - Monitor PC: temperature di processore e scheda video, con il grafico nel tempo.
 Legge solo quello che Windows mette a disposizione di tutti: niente driver e niente amministratore."""
-import ctypes, time
+import ctypes
 from collections import deque
 
 import psutil
-from PySide6.QtCore import QPointF, QRectF, Qt
+from PySide6.QtCore import QPointF, Qt
 from PySide6.QtGui import QColor, QPainterPath, QPen
 
 from core import WIN
@@ -12,7 +12,7 @@ from i18n import T
 from sources import Source
 from widgets import DIM, FAINT, INK, R, Kind, Opt, card, paragraph, text
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 MIN = "1.4.0"
 TEXTS = {
     "Monitor PC": ("PC monitor", "Moniteur du PC", "Monitor del PC", "PC-Monitor"),
@@ -70,24 +70,32 @@ class Pdh:
     def close(self): self.d.PdhCloseQuery(self.q)
 
 
+U = ctypes.c_uint  # queste strutture stanno qui fuori: crearle a ogni lettura riempirebbe la memoria
+
+
+class Adapter(ctypes.Structure):
+    _fields_ = [("h", U), ("luid", U * 2), ("sources", U), ("move", U)]
+
+
+class Enum(ctypes.Structure):
+    _fields_ = [("n", U), ("list", ctypes.POINTER(Adapter))]
+
+
+class Ask(ctypes.Structure):
+    _fields_ = [("h", U), ("kind", U), ("data", ctypes.c_void_p), ("size", U)]
+
+
+class Perf(ctypes.Structure):
+    _fields_ = [("index", U), ("clocks", ctypes.c_ulonglong * 5), ("fan", U), ("power", U), ("temp", U), ("state", ctypes.c_ubyte)]
+
+
+class Close(ctypes.Structure):
+    _fields_ = [("h", U)]
+
+
 def gpu_temperatures():
     """[(nome, gradi)] di ogni scheda video, come in Gestione attività. Le integrate spesso non la comunicano."""
-    U, g = ctypes.c_uint, ctypes.WinDLL("gdi32")
-
-    class Adapter(ctypes.Structure):
-        _fields_ = [("h", U), ("luid", U * 2), ("sources", U), ("move", U)]
-
-    class Enum(ctypes.Structure):
-        _fields_ = [("n", U), ("list", ctypes.POINTER(Adapter))]
-
-    class Ask(ctypes.Structure):
-        _fields_ = [("h", U), ("kind", U), ("data", ctypes.c_void_p), ("size", U)]
-
-    class Perf(ctypes.Structure):
-        _fields_ = [("index", U), ("clocks", ctypes.c_ulonglong * 5), ("fan", U), ("power", U), ("temp", U), ("state", ctypes.c_ubyte)]
-
-    class Close(ctypes.Structure):
-        _fields_ = [("h", U)]
+    g = ctypes.WinDLL("gdi32")
     e = Enum(0, None)
     if g.D3DKMTEnumAdapters2(ctypes.byref(e)) or not e.n:
         return []

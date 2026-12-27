@@ -2,16 +2,16 @@
 import email, email.header, email.utils, imaplib, re, threading, time
 from datetime import datetime
 
-from PySide6.QtCore import QObject, QPointF, QRectF, Qt, QUrl, Signal
+from PySide6.QtCore import QPointF, QRectF, Qt, QUrl, Signal
 from PySide6.QtGui import QColor, QDesktopServices, QPainterPath, QPen
 from PySide6.QtWidgets import QLabel, QLineEdit, QVBoxLayout, QWidget
 
 import store
 from i18n import T
 from sources import Source
-from widgets import ACCENTS, C, DIM, INK, Kind, Opt, R, card, paragraph, pill, scrollbar, text
+from widgets import ACCENTS, C, DIM, INK, Kind, Opt, R, card, paragraph, scrollbar, text
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 MIN = "1.4.0"
 PAGE = "https://myaccount.google.com/apppasswords"
 P1 = "Chi vede le tue email: solo tu. Il widget gira sul tuo PC e si collega direttamente ai server di Google (imap.gmail.com) con una connessione cifrata. Le email non passano da nessun server di Smart Web Tools, e noi non possiamo leggerle."
@@ -78,7 +78,8 @@ def words_of(raw):
 def parse(meta, head):
     """Una risposta di Gmail -> quello che serve al widget."""
     m = email.message_from_bytes(head)
-    name, addr = email.utils.parseaddr(words_of(m["From"]))
+    name, addr = email.utils.parseaddr(str(m["From"] or ""))  # prima si divide, poi si decodifica: «Rossi, Mario» ha una virgola
+    name = words_of(name)
     n = lambda k: int(x.group(1)) if (x := re.search(rf"{k} (\d+)", meta)) else 0
     t = imaplib.Internaldate2tuple(meta.encode())
     return {"uid": n("UID"), "thread": n("X-GM-THRID"), "from": name or addr, "subject": words_of(m["Subject"]),
@@ -119,16 +120,44 @@ class Box:
             pass
 
 
+class Locked(Exception):
+    """La password salvata non si puo' aprire su questo PC."""
+
+
 class Mail(Source):
     """data: {(indirizzo, solo principali): {mails, unread, error}}. Controlla ogni minuto."""
 
     def __init__(self, app):
         super().__init__()
-        self.app, self.data, self.refused = app, {}, set()
+        self.app, self.data, self.refused, self.boxes = app, {}, set(), {}
 
     def run(self):
+        try:
+            self.loop()
+        finally:
+            for b in self.boxes.values():
+                b.close()
+            self.boxes = {}
+
+    def read(self, o):
+        """Il collegamento resta aperto tra un controllo e l'altro: rifare l'accesso ogni minuto insospettirebbe Google."""
+        k = (o["mail"], o["secret"])
+        old = self.boxes.get(k)
+        if old:
+            try:
+                return old.latest(o["primary"])
+            except (imaplib.IMAP4.error, OSError):  # caduto: se ne apre uno nuovo
+                self.boxes.pop(k).close()
+        try:
+            word = store.unseal(o["secret"])
+        except (OSError, ValueError):  # impostazioni copiate da un altro PC: qui la password non si apre
+            raise Locked
+        self.boxes[k] = Box(o["mail"], word)
+        return self.boxes[k].latest(o["primary"])
+
+    def loop(self):
         while self.alive():
-            new = {}
+            new, used = {}, set()
             for w in list(self.app.cfg.data["widgets"]):
                 o = w["opts"]
                 if w["kind"] != "gmail" or not o.get("secret"):
@@ -139,10 +168,12 @@ class Mail(Source):
                 if (o["mail"], o["secret"]) in self.refused:  # rifiutata: insistere farebbe bloccare l'account
                     new[k] = {"mails": [], "unread": 0, "error": "login"}
                     continue
-                box = None
+                used.add((o["mail"], o["secret"]))
                 try:
-                    box = Box(o["mail"], store.unseal(o["secret"]))
-                    new[k] = {**box.latest(o["primary"]), "error": ""}
+                    new[k] = {**self.read(o), "error": ""}
+                except Locked:
+                    self.refused.add((o["mail"], o["secret"]))
+                    new[k] = {"mails": [], "unread": 0, "error": "login"}
                 except imaplib.IMAP4.abort:
                     new[k] = {**(self.data.get(k) or {"mails": [], "unread": 0}), "error": "net"}
                 except imaplib.IMAP4.error as e:
@@ -153,9 +184,8 @@ class Mail(Source):
                         new[k] = {**(self.data.get(k) or {"mails": [], "unread": 0}), "error": "net"}
                 except OSError:
                     new[k] = {**(self.data.get(k) or {"mails": [], "unread": 0}), "error": "net"}
-                finally:
-                    if box:
-                        box.close()
+            for k in [k for k in self.boxes if k not in used]:  # widget rimosso: ci si scollega
+                self.boxes.pop(k).close()
             self.push(new)
             end = time.monotonic() + 60
             while self.alive() and time.monotonic() < end:
@@ -198,6 +228,8 @@ class Login(QWidget):
 
     def leave(self, after):
         self.after = after
+        for e in (self.mail, self.word):  # niente modifiche mentre si controlla
+            e.setEnabled(False)
         self.msg.setText(T("Controllo la password…"))
         mail, word = self.mail.text().strip(), clean_password(self.word.text())
 
@@ -216,6 +248,8 @@ class Login(QWidget):
         threading.Thread(target=run, daemon=True).start()
 
     def finish(self, error):
+        for e in (self.mail, self.word):
+            e.setEnabled(True)
         if not error:
             try:
                 self.put("secret", store.seal(clean_password(self.word.text())))
