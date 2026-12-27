@@ -107,10 +107,10 @@
   },
   {
    "id": "pacchi",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "min": "1.4.1",
-   "file": "pacchi/pacchi-1.0.0.py",
-   "sha256": "2b46130a45f07c0df688bdde3bbc45ac3a25b272143225a0701a76daf1c04894",
+   "file": "pacchi/pacchi-1.0.1.py",
+   "sha256": "e6a5f6d2d25527eb22379ff472e848e41cf2f440a70fca4636aebff94509ece1",
    "name": {
     "it": "Pacchi in arrivo",
     "en": "Incoming parcels",
@@ -133,11 +133,11 @@
     "de": "amazon bestellungen versand lieferung verfolgung gmail"
    },
    "preview": {
-    "it": "pacchi/pacchi-1.0.0-it.png",
-    "en": "pacchi/pacchi-1.0.0-en.png",
-    "fr": "pacchi/pacchi-1.0.0-fr.png",
-    "es": "pacchi/pacchi-1.0.0-es.png",
-    "de": "pacchi/pacchi-1.0.0-de.png"
+    "it": "pacchi/pacchi-1.0.1-it.png",
+    "en": "pacchi/pacchi-1.0.1-en.png",
+    "fr": "pacchi/pacchi-1.0.1-fr.png",
+    "es": "pacchi/pacchi-1.0.1-es.png",
+    "de": "pacchi/pacchi-1.0.1-de.png"
    }
   }
  ]
