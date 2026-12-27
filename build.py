@@ -12,7 +12,7 @@ from widgets import Ctx
 
 here = os.path.dirname(os.path.abspath(__file__))
 app, rows = QGuiApplication([]), []
-for f in ("cartella", "gmail", "monitor"):
+for f in ("cartella", "gmail", "monitor", "pacchi"):  # outfitday si aggiunge quando c'e' la chiave Google
     src = os.path.join(here, "src", f + ".py")
     spec = importlib.util.spec_from_file_location("ww_" + f, src)
     m = importlib.util.module_from_spec(spec)

@@ -104,6 +104,41 @@
     "es": "monitor/monitor-1.0.1-es.png",
     "de": "monitor/monitor-1.0.1-de.png"
    }
+  },
+  {
+   "id": "pacchi",
+   "version": "1.0.0",
+   "min": "1.4.1",
+   "file": "pacchi/pacchi-1.0.0.py",
+   "sha256": "2b46130a45f07c0df688bdde3bbc45ac3a25b272143225a0701a76daf1c04894",
+   "name": {
+    "it": "Pacchi in arrivo",
+    "en": "Incoming parcels",
+    "fr": "Colis en route",
+    "es": "Paquetes en camino",
+    "de": "Pakete unterwegs"
+   },
+   "desc": {
+    "it": "Gli articoli Amazon in arrivo, con foto e data. Quando arrivano, spariscono da soli.",
+    "en": "Your incoming Amazon items, with photo and date. They disappear once delivered.",
+    "fr": "Vos articles Amazon en route, avec photo et date. Ils disparaissent une fois livrés.",
+    "es": "Tus artículos de Amazon en camino, con foto y fecha. Desaparecen al entregarse.",
+    "de": "Deine Amazon-Artikel unterwegs, mit Foto und Datum. Nach der Lieferung verschwinden sie."
+   },
+   "words": {
+    "it": "amazon ordini spedizione consegna corriere tracciamento gmail",
+    "en": "amazon orders shipping delivery courier tracking gmail",
+    "fr": "amazon commandes livraison colis suivi gmail",
+    "es": "amazon pedidos envío entrega seguimiento gmail",
+    "de": "amazon bestellungen versand lieferung verfolgung gmail"
+   },
+   "preview": {
+    "it": "pacchi/pacchi-1.0.0-it.png",
+    "en": "pacchi/pacchi-1.0.0-en.png",
+    "fr": "pacchi/pacchi-1.0.0-fr.png",
+    "es": "pacchi/pacchi-1.0.0-es.png",
+    "de": "pacchi/pacchi-1.0.0-de.png"
+   }
   }
  ]
 }
