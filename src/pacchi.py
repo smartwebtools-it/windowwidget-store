@@ -11,7 +11,7 @@ from i18n import T
 from sources import Source
 from widgets import C, DIM, INK, R, Kind, card, paragraph, text
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 MIN = "1.4.1"
 PAGE = "https://myaccount.google.com/apppasswords"
 P1 = "Chi vede le tue email: solo tu. Il widget gira sul tuo PC e si collega direttamente ai server di Google con una connessione cifrata. Le email non passano da nessun server di Smart Web Tools, e noi non possiamo leggerle."
@@ -61,8 +61,8 @@ TEXTS = {
     "Inserisci la password di Google": ("Enter the password from Google", "Saisissez le mot de passe de Google", "Introduce la contraseña de Google", "Passwort von Google eingeben"),
 }
 AMAZON = re.compile(r"amazon\.(it|com|de|fr|es|nl|be|pl|se|ie|ca|com\.be|co\.uk|com\.au|com\.mx|com\.br|co\.jp|in)")
-STAGES = [("done", r"consegnato|delivered|livr[ée]|zugestellt|geliefert|entregado"), ("near", r"in consegna|out for delivery|en cours de livraison|in zustellung|en reparto"),
-          ("sent", r"spedito|shipped|dispatched|exp[ée]di[ée]|versandt|versendet|enviado"), ("new", r"ordinato|ordered|command[ée]|bestellt|pedido"),
+STAGES = [("done", r"consegnat[oiae]|delivered|livr[ée]|zugestellt|geliefert|entregado"), ("near", r"in consegna|out for delivery|en cours de livraison|in zustellung|en reparto"),
+          ("sent", r"spedit[oiae]|shipped|dispatched|exp[ée]di[ée]|versandt|versendet|enviado"), ("new", r"ordinat[oiae]|ordered|command[ée]|bestellt|pedido"),
           ("gone", r"annullat|cancel|annul|storniert")]
 ARRIVES = re.compile(r"(in arrivo|arrivo|nuova data|arriving|arrives|now arriving|arriv[ée]e?|livraison|ankunft|lieferung|zustellung|llega|entrega)\b(.*)", re.I)
 TODAY, NEXT = ("oggi", "today", "aujourd", "heute", "hoy"), ("domani", "tomorrow", "demain", "morgen", "mañana")
