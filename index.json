@@ -37,10 +37,10 @@
   },
   {
    "id": "gmail",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "min": "1.4.0",
-   "file": "gmail/gmail-1.0.0.py",
-   "sha256": "85ffdef2b101a05210fe15b8de5e95c143644f7de1d615e624dfe0763815565b",
+   "file": "gmail/gmail-1.0.1.py",
+   "sha256": "0f04043680894826f464e0dea496b0d906145b53638795e147d4e15bd1e1a599",
    "name": {
     "it": "Gmail",
     "en": "Gmail",
@@ -63,19 +63,19 @@
     "de": "post e-mail nachrichten google posteingang"
    },
    "preview": {
-    "it": "gmail/gmail-1.0.0-it.png",
-    "en": "gmail/gmail-1.0.0-en.png",
-    "fr": "gmail/gmail-1.0.0-fr.png",
-    "es": "gmail/gmail-1.0.0-es.png",
-    "de": "gmail/gmail-1.0.0-de.png"
+    "it": "gmail/gmail-1.0.1-it.png",
+    "en": "gmail/gmail-1.0.1-en.png",
+    "fr": "gmail/gmail-1.0.1-fr.png",
+    "es": "gmail/gmail-1.0.1-es.png",
+    "de": "gmail/gmail-1.0.1-de.png"
    }
   },
   {
    "id": "monitor",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "min": "1.4.0",
-   "file": "monitor/monitor-1.0.0.py",
-   "sha256": "70fa1820545013a1bf7e682fd4685546f2a82360146cb4c08ce3c53bf0e310e5",
+   "file": "monitor/monitor-1.0.1.py",
+   "sha256": "61dac67e34b2f89e4a852b849bdfc6189493614574259171f65a23fc0da374ae",
    "name": {
     "it": "Monitor PC",
     "en": "PC monitor",
@@ -98,11 +98,11 @@
     "de": "temperatur grad cpu gpu hitze spiele leistung"
    },
    "preview": {
-    "it": "monitor/monitor-1.0.0-it.png",
-    "en": "monitor/monitor-1.0.0-en.png",
-    "fr": "monitor/monitor-1.0.0-fr.png",
-    "es": "monitor/monitor-1.0.0-es.png",
-    "de": "monitor/monitor-1.0.0-de.png"
+    "it": "monitor/monitor-1.0.1-it.png",
+    "en": "monitor/monitor-1.0.1-en.png",
+    "fr": "monitor/monitor-1.0.1-fr.png",
+    "es": "monitor/monitor-1.0.1-es.png",
+    "de": "monitor/monitor-1.0.1-de.png"
    }
   }
  ]
