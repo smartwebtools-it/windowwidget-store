@@ -1,0 +1,109 @@
+{
+ "widgets": [
+  {
+   "id": "cartella",
+   "version": "1.0.0",
+   "min": "1.4.0",
+   "file": "cartella/cartella-1.0.0.py",
+   "sha256": "5c76bd5ce1dacd6f7a15fa61c70145667abf56cbf873b8297653b58678c804d1",
+   "name": {
+    "it": "Cartella",
+    "en": "Folder",
+    "fr": "Dossier",
+    "es": "Carpeta",
+    "de": "Ordner"
+   },
+   "desc": {
+    "it": "I file di una cartella a tua scelta. Doppio clic e si aprono.",
+    "en": "The files in a folder you choose. Double-click to open them.",
+    "fr": "Les fichiers d’un dossier de votre choix. Double-cliquez pour les ouvrir.",
+    "es": "Los archivos de la carpeta que elijas. Doble clic para abrirlos.",
+    "de": "Die Dateien eines Ordners deiner Wahl. Doppelklick zum Öffnen."
+   },
+   "words": {
+    "it": "file documenti download desktop esplora aprire",
+    "en": "files documents downloads explorer open",
+    "fr": "fichiers documents téléchargements explorateur ouvrir",
+    "es": "archivos documentos descargas explorador abrir",
+    "de": "dateien dokumente downloads explorer öffnen"
+   },
+   "preview": {
+    "it": "cartella/cartella-1.0.0-it.png",
+    "en": "cartella/cartella-1.0.0-en.png",
+    "fr": "cartella/cartella-1.0.0-fr.png",
+    "es": "cartella/cartella-1.0.0-es.png",
+    "de": "cartella/cartella-1.0.0-de.png"
+   }
+  },
+  {
+   "id": "gmail",
+   "version": "1.0.0",
+   "min": "1.4.0",
+   "file": "gmail/gmail-1.0.0.py",
+   "sha256": "85ffdef2b101a05210fe15b8de5e95c143644f7de1d615e624dfe0763815565b",
+   "name": {
+    "it": "Gmail",
+    "en": "Gmail",
+    "fr": "Gmail",
+    "es": "Gmail",
+    "de": "Gmail"
+   },
+   "desc": {
+    "it": "Le ultime email arrivate, sempre sul desktop.",
+    "en": "Your latest emails, always on the desktop.",
+    "fr": "Vos derniers e-mails, toujours sur le bureau.",
+    "es": "Tus últimos correos, siempre en el escritorio.",
+    "de": "Deine neuesten E-Mails, immer auf dem Desktop."
+   },
+   "words": {
+    "it": "posta email mail messaggi google inbox arrivo",
+    "en": "mail email messages google inbox",
+    "fr": "courrier e-mail messages google boîte de réception",
+    "es": "correo email mensajes google bandeja",
+    "de": "post e-mail nachrichten google posteingang"
+   },
+   "preview": {
+    "it": "gmail/gmail-1.0.0-it.png",
+    "en": "gmail/gmail-1.0.0-en.png",
+    "fr": "gmail/gmail-1.0.0-fr.png",
+    "es": "gmail/gmail-1.0.0-es.png",
+    "de": "gmail/gmail-1.0.0-de.png"
+   }
+  },
+  {
+   "id": "monitor",
+   "version": "1.0.0",
+   "min": "1.4.0",
+   "file": "monitor/monitor-1.0.0.py",
+   "sha256": "70fa1820545013a1bf7e682fd4685546f2a82360146cb4c08ce3c53bf0e310e5",
+   "name": {
+    "it": "Monitor PC",
+    "en": "PC monitor",
+    "fr": "Moniteur du PC",
+    "es": "Monitor del PC",
+    "de": "PC-Monitor"
+   },
+   "desc": {
+    "it": "Temperature e lavoro di processore e scheda video, con il grafico nel tempo.",
+    "en": "Processor and graphics card temperature and load, with a graph over time.",
+    "fr": "Température et charge du processeur et de la carte graphique, avec un graphique.",
+    "es": "Temperatura y carga del procesador y la tarjeta gráfica, con gráfico en el tiempo.",
+    "de": "Temperatur und Last von Prozessor und Grafikkarte, mit Verlauf."
+   },
+   "words": {
+    "it": "temperatura gradi cpu gpu calore ventola giochi prestazioni grafico",
+    "en": "temperature degrees cpu gpu heat games performance graph",
+    "fr": "température degrés cpu gpu chaleur jeux performances",
+    "es": "temperatura grados cpu gpu calor juegos rendimiento",
+    "de": "temperatur grad cpu gpu hitze spiele leistung"
+   },
+   "preview": {
+    "it": "monitor/monitor-1.0.0-it.png",
+    "en": "monitor/monitor-1.0.0-en.png",
+    "fr": "monitor/monitor-1.0.0-fr.png",
+    "es": "monitor/monitor-1.0.0-es.png",
+    "de": "monitor/monitor-1.0.0-de.png"
+   }
+  }
+ ]
+}
