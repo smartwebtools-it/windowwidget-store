@@ -37,10 +37,10 @@
   },
   {
    "id": "animaletti",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "min": "2.0.0",
-   "file": "animaletti/animaletti-1.0.0.py",
-   "sha256": "9ac162de2e251a874e6bc3893375b1351057aad5be3b1182fe458db6514d4778",
+   "file": "animaletti/animaletti-1.1.0.py",
+   "sha256": "79b60031d9e6ce33e756339e5b7f370fc5c6c7c72bb0e7a49a219ac8371ee0a3",
    "name": {
     "it": "Animaletti",
     "en": "Little pets",
@@ -63,11 +63,11 @@
     "de": "katze kätzchen hund hase panda fuchs haustier prozessor schnurren spaß"
    },
    "preview": {
-    "it": "animaletti/animaletti-1.0.0-it.png",
-    "en": "animaletti/animaletti-1.0.0-en.png",
-    "fr": "animaletti/animaletti-1.0.0-fr.png",
-    "es": "animaletti/animaletti-1.0.0-es.png",
-    "de": "animaletti/animaletti-1.0.0-de.png"
+    "it": "animaletti/animaletti-1.1.0-it.png",
+    "en": "animaletti/animaletti-1.1.0-en.png",
+    "fr": "animaletti/animaletti-1.1.0-fr.png",
+    "es": "animaletti/animaletti-1.1.0-es.png",
+    "de": "animaletti/animaletti-1.1.0-de.png"
    }
   },
   {
