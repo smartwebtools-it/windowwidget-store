@@ -180,7 +180,7 @@
    "version": "1.0.0",
    "min": "2.0.0",
    "file": "squadra/squadra-1.0.0.py",
-   "sha256": "5a11cdba19311183e546c81b80b000feaf77ea924c2cb9badd9dbf7e1e4b44c8",
+   "sha256": "3e69572a92b887e022d7e6dfbe374e81a3f61a322e1c1696d8f1cd428ecc8d0c",
    "name": {
     "it": "La tua squadra",
     "en": "Your team",
@@ -215,7 +215,7 @@
    "version": "1.0.0",
    "min": "2.0.0",
    "file": "notizie/notizie-1.0.0.py",
-   "sha256": "a63a4b48cd4ef5ad7087112c0dadbd5ededf4a2ca4dd1eb8949d9f19ba0712fd",
+   "sha256": "32a3e01358f4fd9ebdd9b00d47cbc62f46884de15d7afd5b45f82bc6187ed6bc",
    "name": {
     "it": "Ultime notizie",
     "en": "Latest news",
@@ -285,7 +285,7 @@
    "version": "1.0.0",
    "min": "2.0.0",
    "file": "occhi/occhi-1.0.0.py",
-   "sha256": "8ace6b7ea7135d4b9212f18d8868b9564274a325d41b19712ba34e33209ff265",
+   "sha256": "29290814cfee4549c369a4295a5c1afb966a8f25ed0bac69f85274c5d26a4860",
    "name": {
     "it": "Occhi",
     "en": "Eyes",
