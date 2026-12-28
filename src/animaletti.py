@@ -1,5 +1,5 @@
 """Widget Store - Animaletti: un cucciolo sul desktop che dorme quando il processore riposa e corre quando lavora."""
-import math, time
+import math, random, time
 
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QPainterPath, QPen
@@ -8,7 +8,7 @@ import core
 from i18n import T
 from widgets import DIM, FAINT, INK, R, Kind, Opt, card, font, text
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 MIN = "2.0.0"
 TEXTS = {
     "Animaletti": ("Little pets", "Petits animaux", "Mascotas", "Tierchen"),
@@ -25,7 +25,8 @@ TEXTS = {
     "Nero": ("Black", "Noir", "Negro", "Schwarz"),
     "Grigio": ("Gray", "Gris", "Gris", "Grau"),
     "Bianco": ("White", "Blanc", "Blanco", "Weiß"),
-    "Suono quando lo accarezzi": ("Sound when you stroke it", "Son quand vous le caressez", "Sonido al acariciarlo", "Ton beim Streicheln"),
+    "Dorme con CPU sotto": ("Sleeps below CPU", "Dort si CPU sous", "Duerme con CPU bajo", "Schläft bei CPU unter"),
+    "Fa il suo verso": ("Makes its sound", "Fait son cri", "Hace su sonido", "Macht seinen Laut"),
     "Dorme": ("Sleeping", "Il dort", "Duerme", "Schläft"),
     "Passeggia": ("Strolling", "Il se promène", "Pasea", "Spaziert"),
     "Corre": ("Running", "Il court", "Corre", "Rennt"),
@@ -33,7 +34,7 @@ TEXTS = {
 }
 COATS = {"orange": ("#F0913A", "#C9641B", "#FFE3C2"), "black": ("#565B68", "#3A3E48", "#737987"), "gray": ("#9AA3B0", "#6C7582", "#DDE2E9"), "white": ("#F3F4F7", "#CDD2DB", "#FFFFFF")}
 SKIN = {"cane": ("#C58A55", "#7E4F2A", "#F3E0CB"), "coniglio": ("#D9CFC4", "#B4A797", "#FFFFFF"), "panda": ("#F4F5F7", "#4B505C", "#FFFFFF"), "volpe": ("#EE7A2F", "#5A3322", "#FFF1E2")}
-DARK, PINK = QColor("#1B1D22"), QColor("#F28FA0")
+DARK, PINK, MOUTH = QColor("#1B1D22"), QColor("#F28FA0"), QColor("#A83246")
 
 
 def purr():
@@ -48,8 +49,75 @@ def purr():
     return out
 
 
-def happy():
-    return core.tune([(1175, 0), (1568, .11)], .8, 9)
+def voice(buf, at, long, pitch, vowels, loud, air=0.0, rough=0.0):
+    """Un verso: le corde vocali (pitch, da 0 a 1 nel tempo) filtrate dalla bocca, che risuona sulle frequenze di vowels."""
+    n, a, ph, rnd = int(core.RATE * long), int(core.RATE * at), 0.0, random.Random(7)
+    top, hiss, slow, gain = min(core.RATE / 2.2, 6500), 0.0, 0.0, []
+    for i in range(n):
+        u = i / n
+        f = pitch(u)
+        ph += math.tau * f / core.RATE
+        if not i % 64:  # la forma della bocca cambia piano: basta ricalcolarla ogni tanto
+            m = vowels(u)
+            gain = [sum(g * math.exp(-((k * f - c) / w) ** 2) for c, w, g in m) / k ** .35 for k in range(1, int(min(top / f, 40)) + 1)]
+        v = sum(g * math.sin(k * ph) for k, g in enumerate(gain, 1) if g > .004)
+        if air:
+            slow += .35 * (rnd.uniform(-1, 1) - slow)
+            hiss = slow
+        if rough:
+            v *= 1 - rough * (.5 + .5 * math.sin(math.tau * 24 * i / core.RATE))
+        buf[a + i] += loud(u) * (v + air * hiss)
+
+
+def meow():
+    out = [0.0] * int(core.RATE * .85)
+    voice(out, .02, .75, lambda u: 480 + 260 * math.sin(math.pi * u ** .8) - 90 * u,
+          lambda u: ((500 + 900 * math.sin(math.pi * u) ** 1.5, 380, 1), (2500 - 900 * u, 500, .5), (4200, 700, .12)),
+          lambda u: min(1, u * 9) * (1 - u) ** .7, .06)
+    return out
+
+
+def bark():
+    out = [0.0] * int(core.RATE * .8)
+    for t in WOOF:
+        voice(out, t, .19, lambda u: 210 + 250 * math.exp(-((u - .22) / .3) ** 2),
+              lambda u: ((750 - 250 * u, 330, 1), (1350, 420, .7), (2600, 600, .2)), lambda u: min(1, u * 22) * math.exp(-4.2 * u) * (1 - u), .9)
+    return out
+
+
+def yip():
+    out = [0.0] * int(core.RATE * .8)
+    for t in YIP:
+        voice(out, t, .13, lambda u: 640 + 420 * math.sin(math.pi * u), lambda u: ((1150, 500, 1), (2700, 600, .5)), lambda u: min(1, u * 14) * (1 - u), .3)
+    return out
+
+
+def munch():
+    """Un piccolo belato, poi il bambù che scrocchia."""
+    out, rnd = [0.0] * int(core.RATE * 2.6), random.Random(3)
+    voice(out, .02, .55, lambda u: 430 + 60 * math.sin(math.pi * u), lambda u: ((800, 350, 1), (1700, 450, .5)), lambda u: min(1, u * 12) * (1 - u) ** .8, .05, .75)
+    for t in CRUNCH:
+        for _ in range(9):
+            a, f, v = int(core.RATE * (t + rnd.uniform(0, .11))), rnd.uniform(1500, 4200), rnd.uniform(.25, .8)
+            for i in range(int(core.RATE * .014)):
+                x = i / core.RATE
+                out[a + i] += v * math.exp(-320 * x) * (math.sin(math.tau * f * x) + rnd.uniform(-.8, .8))
+    return out
+
+
+def thump():
+    out = [0.0] * int(core.RATE * .7)
+    for t in THUMP:
+        a = int(core.RATE * t)
+        for i in range(int(core.RATE * .2)):
+            x = i / core.RATE
+            out[a + i] += math.exp(-22 * x) * math.sin(math.tau * (150 * x - 190 * x * x)) + .25 * math.exp(-160 * x) * math.sin(math.tau * 620 * x)
+    return out
+
+
+# quando, dentro ogni verso, si apre la bocca o batte la zampa
+WOOF, YIP, CRUNCH, THUMP = (.03, .36), (.03, .23, .43), (.85, 1.25, 1.65, 2.05), (.03, .3)
+VOICES = {"gatto": ("miao", meow, .9), "cane": ("bau", bark, .9), "volpe": ("volpe", yip, .9), "panda": ("panda", munch, 2.8), "coniglio": ("tump", thump, 1.8)}
 
 
 class Animaletti(Kind):
@@ -59,7 +127,8 @@ class Animaletti(Kind):
     accent, accent_name, sizes, moves, hovers = "#F0913A", "", ("m",), True, True
     options = [Opt("pet", "Animale", "choice", "gatto", [("gatto", "Gatto"), ("cane", "Cane"), ("coniglio", "Coniglio"), ("panda", "Panda"), ("volpe", "Volpe")]),
                Opt("coat", "Colore del gatto", "choice", "orange", [("orange", "Arancione"), ("black", "Nero"), ("gray", "Grigio"), ("white", "Bianco")], when=lambda o: o["pet"] == "gatto"),
-               Opt("sound", "Suono quando lo accarezzi", "bool", True)]
+               Opt("wake", "Dorme con CPU sotto", "choice", "5", [(x, x + "%") for x in ("5", "10", "20", "30", "50")]),
+               Opt("sound", "Fa il suo verso", "bool", True)]
     FLOOR = 158
 
     def size(self, o): return 320, 190
@@ -70,15 +139,35 @@ class Animaletti(Kind):
         st["now"], cpu = now, app.system.cpu
         # il valore cambia ogni secondo: si segue con dolcezza, e per addormentarsi servono tre secondi di calma
         st["cpu"] = c = st.get("cpu", cpu) + (cpu - st.get("cpu", cpu)) * (1 - math.exp(-1.6 * dt))
-        if cpu >= 5:
+        if cpu >= float(o["wake"]):
             st["awake"] = now
         st["sleep"] = now - st.get("awake", now - 9) > 3
-        if not st["sleep"]:
+        doing = self.doing(o, st, now)
+        if not st["sleep"] and not doing:
             st["turn"] = st.get("turn", 0) + dt * (.9 + 3.6 * min(1, c / 90))
             st["road"] = st.get("road", 0) + dt * (50 + 330 * min(1, c / 90))
-        if st["sleep"]:  # il respiro e' lento: bastano pochi disegni al secondo
+        if st["sleep"] and not doing:  # il respiro e' lento: bastano pochi disegni al secondo
             st["skip"] = (st.get("skip", 0) + 1) % 3
             return not st["skip"]
+        return True
+
+    @staticmethod
+    def doing(o, st, now):
+        """Cosa sta facendo oltre a correre: "verso", "steso" (il coniglio coccolato a lungo) o niente."""
+        if o["pet"] == "coniglio" and now - st.get("lie", -9) < 3:
+            return "steso"
+        return "verso" if now - st.get("act", -9) < VOICES[o["pet"]][2] else ""
+
+    def cry(self, o, st, now):
+        name, make, long = VOICES[o["pet"]]
+        st["act"] = now
+        if o["sound"]:
+            core.play("animaletto-" + name, make)
+
+    def click(self, act, o, st, app):
+        now = time.monotonic()
+        if act[0] == "pet" and now - st.get("act", -9) > .5:  # il gatto cliccato miagola
+            self.cry(o, st, now)
         return True
 
     def hover(self, x, y, o, st, app):
@@ -86,13 +175,20 @@ class Animaletti(Kind):
         now = time.monotonic()
         if 90 < x < 230 and 60 < y < 165:
             a, b = st.get("hand", (x, y))
+            if o["pet"] != "gatto" and (not st.get("inside") or now - st.get("touched", 0) > 4) and now - st.get("act", -9) > 3 and not self.doing(o, st, now):
+                self.cry(o, st, now)  # il gatto invece fa le fusa, quando lo si accarezza
+            st["inside"] = True
             st["stroke"] = st.get("stroke", 0) * (.5 if now - st.get("touched", 0) > .6 else 1) + math.hypot(x - a, y - b)
             st["touched"] = now
             if st["stroke"] > 60:
                 st["love"] = now
-                if o["sound"] and now - st.get("sang", -9) > (2.1 if o["pet"] == "gatto" else 1.2):
+                if o["pet"] == "gatto" and o["sound"] and now - st.get("sang", -9) > 2.1 and now - st.get("act", -9) > .9:
                     st["sang"] = now
-                    core.play("fusa", purr) if o["pet"] == "gatto" else core.play("contento", happy)
+                    core.play("fusa", purr)
+                if st["stroke"] > 900:
+                    st["lie"] = now
+        else:
+            st["inside"] = False
         st["hand"] = (x, y)
         return False
 
@@ -104,7 +200,11 @@ class Animaletti(Kind):
         sleep = st.get("sleep", False) and not ctx.preview
         turn = .12 if ctx.preview else st.get("turn", 0)
         mood = "Dorme" if sleep else "Passeggia" if cpu < 25 else "Corre" if cpu < 70 else "Corre a più non posso"
-        text(p, 18, 12, 200, 20, T(mood), 13, color=DIM)
+        doing = "" if ctx.preview else self.doing(o, st, now)
+        if o["pet"] == "gatto":
+            ctx.hit(90, 60, 140, 105, "pet", 0)
+        if not doing or sleep and doing == "steso":
+            text(p, 18, 12, 200, 20, T(mood), 13, color=DIM)
         text(p, w - 110, 10, 92, 24, f"CPU {round(cpu)}%", 14, 600, align=R)
         # la strada
         p.setPen(QPen(FAINT, 2, Qt.SolidLine, Qt.RoundCap))
@@ -117,8 +217,8 @@ class Animaletti(Kind):
             p.drawLine(QPointF(x, self.FLOOR + 15), QPointF(x + 26, self.FLOOR + 15))
         p.restore()
         love = now - st.get("love", -9) < 1.6
-        Pet(p, o, turn, now, love, min(1, cpu / 90)).draw(sleep)
-        if sleep:
+        Pet(p, o, turn, now, love, min(1, cpu / 90)).draw(sleep, doing, now - st.get("act", now))
+        if sleep and not doing:
             for j in range(3):
                 t = (now * .3 + j / 3) % 1
                 p.setFont(font(12 + round(9 * t), 700))
@@ -147,6 +247,9 @@ class Pet:
         a, b, c = COATS[o["coat"]] if self.kind == "gatto" else SKIN[self.kind]
         self.fur, self.dark, self.light = QColor(a), QColor(b), QColor(c)
         self.a = math.tau * turn
+        self.still = False   # fermo sulle zampe
+        self.open = 0.0      # bocca aperta, da 0 a 1
+        self.nose = 0.0
         self.stripes = self.kind == "gatto" and o["coat"] in ("orange", "gray")
         self.black = self.kind == "gatto" and o["coat"] == "black"
 
@@ -170,12 +273,28 @@ class Pet:
         self.p.setPen(QPen(c, width, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
         self.p.drawPath(q)
 
-    def draw(self, sleep):
+    @staticmethod
+    def pulse(t, times, long):
+        """Da 0 a 1 e ritorno, ogni volta che scatta uno dei momenti di times."""
+        return max((math.sin(math.pi * (t - x) / long) for x in times if 0 < t - x < long), default=0)
+
+    def draw(self, sleep, doing="", t=0.0):
         p, y = self.p, Animaletti.FLOOR
         p.save()
         p.translate(160, y + 4)
         self.oval(0, 1, 52 if not sleep else 48, 5, QColor(0, 0, 0, 70))
-        if sleep:
+        if doing == "verso":
+            self.still, self.a = True, 0
+            if self.kind == "panda":
+                self.bamboo(t)
+            elif self.kind == "coniglio":
+                self.nose = math.sin(self.now * 34)
+                self.run(self.pulse(t, THUMP, .2))
+            else:
+                self.open = self.pulse(t, {"gatto": (.02,), "cane": WOOF, "volpe": YIP}[self.kind], {"gatto": .78, "cane": .2, "volpe": .16}[self.kind])
+                self.run()
+        elif sleep or doing:
+            self.love = self.love or bool(doing)
             self.curled()
         elif self.kind == "panda" and self.effort > .12:
             self.roll()
@@ -191,12 +310,14 @@ class Pet:
         self.line([(x, y), (kx, ky), (fx, fy)], c, 10)
         self.oval(fx + 2.5, fy + .3, 6.5, 4, foot)
 
-    def run(self):
+    def run(self, stamp=0.0):
         s, a = math.sin, self.a
         hop = self.kind == "coniglio"
         up = -abs(s(a / 2)) * (24 + 10 * self.effort) if hop else -abs(s(a)) * (2 + 3.5 * self.effort)
         lean = (-9 * math.cos(a / 2) * (1 if s(a / 2) > 0 else -1)) if hop else 2.2 * s(a * 2) * self.effort
         g = .55 + .45 * self.effort
+        if self.still:
+            up, lean, g = 0, -5 * self.open, 0
         p = self.p
         far = self.dark if self.kind in ("panda", "volpe") else self.fur.darker(125)
         near = self.dark if self.kind in ("panda", "volpe") else self.fur
@@ -214,7 +335,7 @@ class Pet:
         if hop:  # le zampe raccolte in aria, distese a terra
             k = abs(s(a / 2))
             self.oval(-24, 22 - 6 * k, 17, 8, self.fur.darker(108), 18 * k)
-            self.oval(-15 - 12 * k, 32 - 10 * k, 14, 5, self.light, 30 * k)
+            self.oval(-15 - 12 * k, 32 - 10 * k - 9 * stamp, 14, 5, self.light, 30 * k - 22 * stamp)
             self.oval(24 + 8 * k, 28 - 8 * k, 6, 11, self.fur.darker(108), -40 * k)
         self.body()
         self.head(44, -20, False)
@@ -304,7 +425,7 @@ class Pet:
             for x0 in (-6, 11):
                 self.p.setBrush(Qt.NoBrush)
                 self.p.setPen(QPen(INK if k == "panda" else ink, 2.4, Qt.SolidLine, Qt.RoundCap))
-                self.p.drawArc(QRectF(x0 - 4, -5, 8, 7), (180 if shut else 0) * 16, 180 * 16)
+                self.p.drawArc(QRectF(x0 - 4, -5, 8, 7), (180 if shut and not self.love else 0) * 16, 180 * 16)
         else:
             for x0 in (-6, 11):
                 self.oval(x0, -2, 3.1, 4.1, INK if k == "panda" else ink)
@@ -312,12 +433,14 @@ class Pet:
                     self.oval(x0 + 1, -3.4, 1.1, 1.3, INK if not self.black else DARK)
                 else:
                     self.oval(x0 + .6, -1.6, 1.9, 2.4, DARK)
-        self.oval(5, 6 if k != "volpe" else 7, 3.4 if k != "cane" else 4.4, 2.5 if k != "cane" else 3.3, DARK if k in ("cane", "volpe", "panda") else PINK)
+        if self.open > .05:
+            self.oval(6, 12 + 2 * self.open, 5, 1 + 5 * self.open, MOUTH)
+        self.oval(5 + .7 * self.nose, (6 if k != "volpe" else 7) - 1.3 * abs(self.nose), 3.4 if k != "cane" else 4.4, 2.5 if k != "cane" else 3.3, DARK if k in ("cane", "volpe", "panda") else PINK)
         self.p.setBrush(Qt.NoBrush)
         self.p.setPen(QPen(DARK if not self.black else INK, 1.6, Qt.SolidLine, Qt.RoundCap))
         self.p.drawArc(QRectF(0, 7, 5, 5), 190 * 16, 160 * 16)
         self.p.drawArc(QRectF(5, 7, 5, 5), 190 * 16, 160 * 16)
-        if k == "cane" and self.effort > .4 and not shut:
+        if k == "cane" and self.effort > .4 and not shut and not self.still:
             self.oval(7, 15, 3.4, 5, PINK)
         if k == "gatto":
             self.p.setPen(QPen(QColor(255, 255, 255, 170), 1.2, Qt.SolidLine, Qt.RoundCap))
@@ -337,6 +460,32 @@ class Pet:
         self.oval(-4, 28, 12, 8, self.dark, 8)
         p.scale(.95, .95)
         self.head(4, -14, False)
+
+    def bamboo(self, t):
+        """Il panda seduto che sgranocchia una canna di bambù, sempre più corta."""
+        p, bite = self.p, self.pulse(t, CRUNCH, .3)
+        left = 1 - .16 * sum(t > x + .15 for x in CRUNCH)
+        self.oval(0, -26, 31, 27, self.fur)
+        self.oval(-24, -7, 14, 9, self.dark, -14)
+        self.oval(24, -7, 14, 9, self.dark, 14)
+        for x in (-24, 24):
+            self.oval(x, -8, 5.5, 4, self.fur.darker(125))
+        self.open = max(.75 * self.pulse(t, (.02,), .55), .55 * bite)
+        self.oval(0, -40, 29, 12, self.dark)
+        self.head(-3, -60 + 1.5 * bite, False)
+        green, joint = QColor("#7CC34A"), QColor("#4F8F2C")
+        p.save()
+        p.translate(7, -47)
+        p.rotate(38)
+        n = 46 * left
+        self.line([(0, 0), (n, 0)], green, 6.5)
+        for x in range(9, int(n), 12):
+            self.line([(x, -2.6), (x, 2.6)], joint, 1.8)
+        self.oval(n + 3, -7, 9, 3.2, green, -40)
+        self.oval(n + 5, 5, 9, 3.2, joint, 25)
+        p.restore()
+        self.line([(24, -38), (34, -26), (20, -33)], self.dark, 11)
+        self.line([(-23, -38), (-22, -24), (10, -36)], self.dark, 11)
 
     def curled(self):
         """Acciambellato, con il fianco che si alza e si abbassa."""
@@ -371,3 +520,6 @@ KIND = Animaletti()
 def check():
     a = purr()
     assert len(a) > 40000 and max(map(abs, a)) > .3, "fusa mute"
+    for name, make, long in VOICES.values():
+        a = make()
+        assert .4 < len(a) / core.RATE < 3 and max(map(abs, a)) > .2, "verso muto: " + name
