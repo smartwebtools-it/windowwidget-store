@@ -89,6 +89,9 @@ class Notizie(Kind):
         if not o["roll"] or now - st.get("over", -9) < 2.5 or not st.get("tall"):
             return False
         st["y"] = (st.get("y", 0) + self.SPEED * dt) % st["tall"]
+        if abs(st["y"] - st.get("drawn", -9)) < .7:  # meno di un punto: non si vedrebbe
+            return False
+        st["drawn"] = st["y"]
         return True
 
     def scroll(self, st, step):
