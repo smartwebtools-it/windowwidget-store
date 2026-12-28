@@ -9,10 +9,10 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QVBoxLayout, QWidg
 import i18n, store
 from i18n import T
 from sources import Source
-from widgets import C, DIM, INK, R, Kind, card, paragraph, text
+from widgets import C, DIM, FAINT, INK, R, Kind, Opt, card, paragraph, text
 
-VERSION = "1.0.1"
-MIN = "1.4.1"
+VERSION = "2.0.0"
+MIN = "2.0.0"
 PAGE = "https://myaccount.google.com/apppasswords"
 P1 = "Chi vede le tue email: solo tu. Il widget gira sul tuo PC e si collega direttamente ai server di Google con una connessione cifrata. Le email non passano da nessun server di Smart Web Tools, e noi non possiamo leggerle."
 P2 = "Cosa legge: solo le email che arrivano da Amazon negli ultimi 45 giorni, per trovare articoli, foto, date e numeri d'ordine. Delle altre non apre niente. Non invia, non sposta, non cancella e non segna niente come letto."
@@ -38,6 +38,13 @@ TEXTS = {
     "In ritardo": ("Delayed", "En retard", "Con retraso", "Verspätet"),
     "Ordinato": ("Ordered", "Commandé", "Pedido", "Bestellt"),
     "Spedito": ("Shipped", "Expédié", "Enviado", "Versandt"),
+    "Consegnato": ("Delivered", "Livré", "Entregado", "Zugestellt"),
+    "Layout": ("Layout", "Disposition", "Diseño", "Anordnung"),
+    "A file": ("Grid", "En grille", "En filas", "Raster"),
+    "Elenco": ("List", "Liste", "Lista", "Liste"),
+    "Stato consegna in grassetto": ("Delivery status in bold", "Statut de livraison en gras", "Estado de entrega en negrita", "Lieferstatus fett"),
+    "arriva il": ("arrives on", "arrive le", "llega el", "kommt am"),
+    "arriva": ("arrives", "arrive", "llega", "kommt"),
     "Traccia il pacco": ("Track parcel", "Suivre le colis", "Seguir el paquete", "Paket verfolgen"),
     "Togli dal widget": ("Remove from widget", "Retirer du widget", "Quitar del widget", "Aus dem Widget entfernen"),
     "Cuffie senza fili": ("Wireless headphones", "Casque sans fil", "Auriculares inalámbricos", "Kabellose Kopfhörer"),
@@ -66,6 +73,11 @@ STAGES = [("done", r"consegnat[oiae]|delivered|livr[ée]|zugestellt|geliefert|en
           ("gone", r"annullat|cancel|annul|storniert")]
 ARRIVES = re.compile(r"(in arrivo|arrivo|nuova data|arriving|arrives|now arriving|arriv[ée]e?|livraison|ankunft|lieferung|zustellung|llega|entrega)\b(.*)", re.I)
 TODAY, NEXT = ("oggi", "today", "aujourd", "heute", "hoy"), ("domani", "tomorrow", "demain", "morgen", "mañana")
+
+
+STAY = 600  # i consegnati restano in vista dieci minuti
+STEPS = {"new": .1, "sent": .4, "near": .75, "done": 1.0}
+NAMES = {"new": "Ordinato", "sent": "Spedito", "near": "In consegna", "done": "Consegnato"}
 
 
 def clean_password(s): return re.sub(r"\s", "", s)
@@ -172,13 +184,17 @@ def parcels(mails, today):
         keys = [(m["order"], i) for i in m["items"]]
         if m["stage"] in ("done", "gone"):
             for k in [k for k in mine if k in keys] or mine:
-                del have[k]
+                if m["stage"] == "gone":
+                    del have[k]
+                else:
+                    have[k].update(stage="done", at=m["at"])
             continue
         for k in keys or mine:
             old = have.get(k, {})
             have[k] = {"id": "/".join(k), "pic": k[1], "name": m["items"].get(k[1]) or old.get("name", ""), "order": m["order"], "ship": m["ship"] or old.get("ship", ""),
                        "stage": m["stage"], "due": m["due"] or old.get("due"), "at": m["at"], "host": m["host"]}
     now = time.time()
+    have = {k: a for k, a in have.items() if a["stage"] != "done" or now - a["at"] < STAY}
     live = [a for a in have.values() if (today - a["due"]).days <= 10 if a["due"]] + [a for a in have.values() if not a["due"] and now - a["at"] < 30 * 86400]
     return sorted(live, key=lambda a: (a["due"] or date.max, a["name"]))
 
@@ -400,13 +416,21 @@ class Pacchi(Kind):
     words = "amazon ordini spedizione consegna corriere tracciamento gmail"
     accent, sizes, source, wheel, guide = "#F5A742", ("s", "m", "l"), "pacchi", True, True
     COLS, ROWS = {"s": 3, "m": 3, "l": 4}, {"s": 1, "m": 2, "l": 6}
-    CW, CH = 102, 138
+    CW, CH, LH = 102, 146, 76
+    LINES = {"s": 2, "m": 4, "l": 10}  # nell'elenco: un pacco per riga
+    options = [Opt("layout", "Layout", "choice", "grid", [("grid", "A file"), ("list", "Elenco")]),
+               Opt("bold", "Stato consegna in grassetto", "bool", False)]
 
     def defaults(self): return {**super().defaults(), "mail": "", "secret": "", "rows": 2, "hidden": []}
 
-    def lines(self, o): return max(1, min(o["rows"], 6)) if o["size"] == "l" else self.ROWS[o["size"]]
+    def lines(self, o):
+        if o["layout"] == "list":
+            return max(2, min(o["rows"], self.LINES["l"])) if o["size"] == "l" else self.LINES[o["size"]]
+        return max(1, min(o["rows"], 6)) if o["size"] == "l" else self.ROWS[o["size"]]
 
-    def size(self, o): return 20 + self.CW * self.COLS[o["size"]], 48 + self.CH * self.lines(o)
+    def size(self, o):
+        w = 20 + self.CW * self.COLS[o["size"]]
+        return (w, 48 + self.LH * self.lines(o)) if o["layout"] == "list" else (w, 48 + self.CH * self.lines(o))
 
     def steps(self, app, o, put):
         from main import Switch, button, label, scroll
@@ -477,6 +501,8 @@ class Pacchi(Kind):
     def label(a, today):
         """Quando arriva, in poche parole, e se e' una cosa da mettere in evidenza."""
         n = (a["due"] - today).days if a["due"] else None
+        if a["stage"] == "done":
+            return T("Consegnato"), True
         if a["stage"] == "near" and (n is None or n <= 0):
             return T("In consegna"), True
         if n is None:
@@ -489,6 +515,17 @@ class Pacchi(Kind):
         return (i18n.day(a["due"].weekday()).capitalize() if n < 7 else f"{a['due'].day}{dot} {i18n.month(a['due'].month - 1)}"), False
 
     @staticmethod
+    def track_bar(p, x, y, w, stage, c):
+        """A che punto e': ordinato, spedito, in consegna, consegnato."""
+        k, done = STEPS.get(stage, .1), stage == "done"
+        c = QColor("#3DDC68") if done else c
+        p.setPen(Qt.NoPen)
+        p.setBrush(FAINT)
+        p.drawRoundedRect(QRectF(x, y, w, 5), 2.5, 2.5)
+        p.setBrush(c)
+        p.drawRoundedRect(QRectF(x, y, max(5, w * k), 5), 2.5, 2.5)
+
+    @staticmethod
     def parcel(p, x, y, s, c):
         """Una scatola disegnata: nell'anteprima, o finche' non arriva la foto."""
         p.setPen(Qt.NoPen)
@@ -499,9 +536,26 @@ class Pacchi(Kind):
         p.setBrush(QColor(255, 255, 255, 150))
         p.drawRect(QRectF(x + s * .45, y + s * .30, s * .10, s * .24))
 
+    def photo(self, p, box, a, raw, pics):
+        clip = QPainterPath()
+        clip.addRoundedRect(box, 9, 9)
+        p.fillPath(clip, QColor("#FFFFFF"))
+        if raw and pics.get(a["pic"], (None,))[0] is not raw:
+            pics[a["pic"]] = (raw, QImage.fromData(raw))
+        im = pics[a["pic"]][1] if raw else None
+        if im and not im.isNull():
+            k = min((box.width() - 8) / im.width(), (box.height() - 8) / im.height())
+            p.save()
+            p.setRenderHint(QPainter.SmoothPixmapTransform)
+            p.drawImage(QRectF(box.center().x() - im.width() * k / 2, box.center().y() - im.height() * k / 2, im.width() * k, im.height() * k), im)
+            p.restore()
+        else:
+            self.parcel(p, box.x(), box.y(), box.width(), a.get("tone", "#C98B4B"))
+
     def paint(self, p, o, ctx):
         today = date.today()
-        cols = self.COLS[o["size"]]
+        flat = o["layout"] == "list"
+        cols = 1 if flat else self.COLS[o["size"]]
         if ctx.preview:
             d = {"error": "", "items": [{"id": str(i), "pic": "", "name": T(n), "due": today + timedelta(k), "stage": s, "tone": c} for i, (n, k, s, c) in enumerate(
                 (("Cuffie senza fili", 0, "near", "#C98B4B"), ("Lampada da scrivania", 1, "sent", "#7B95B8"), ("Zaino da viaggio", 3, "sent", "#8FA96B"), ("Libro di cucina", 9, "new", "#B87B8F")))]}
@@ -510,8 +564,8 @@ class Pacchi(Kind):
             if d is None and not ctx.state.get("asked"):
                 ctx.state["asked"] = True
                 ctx.app.sources["pacchi"].send("now")
-        rows = [a for a in d["items"] if a["id"] not in o["hidden"]] if d else []
-        need = max(1, min(6, -(-len(rows) // cols)))
+        rows = [a for a in d["items"] if a["id"] not in o["hidden"] and (ctx.preview or a["stage"] != "done" or time.time() - a["at"] < STAY)] if d else []
+        need = max(2, min(self.LINES["l"], len(rows))) if flat else max(1, min(6, -(-len(rows) // cols)))
         if ctx.app and not ctx.preview and d and o["size"] == "l" and o["rows"] != need:  # il grande si allunga e si accorcia con i pacchi
             o["rows"] = need
             QTimer.singleShot(0, lambda: ctx.app.relayout(o))
@@ -533,28 +587,35 @@ class Pacchi(Kind):
         raws, pics = {} if ctx.preview else ctx.app.sources["pacchi"].pics, ctx.state.setdefault("pics", {})
         for k in [k for k in pics if k not in {a["pic"] for a in rows}]:
             del pics[k]
-        side = 82
+        side = 60 if flat else 82
         for i, a in enumerate(rows[first * cols:(first + n) * cols]):
-            x, y = 10 + self.CW * (i % cols), 40 + self.CH * (i // cols)
-            box = QRectF(x + (self.CW - side) / 2, y, side, side)
-            clip = QPainterPath()
-            clip.addRoundedRect(box, 9, 9)
-            p.fillPath(clip, QColor("#FFFFFF"))
-            raw = raws.get(a["pic"])
-            if raw and pics.get(a["pic"], (None,))[0] is not raw:
-                pics[a["pic"]] = (raw, QImage.fromData(raw))
-            im = pics[a["pic"]][1] if raw else None
-            if im and not im.isNull():
-                k = min((side - 8) / im.width(), (side - 8) / im.height())
-                p.save()
-                p.setRenderHint(QPainter.SmoothPixmapTransform)
-                p.drawImage(QRectF(box.center().x() - im.width() * k / 2, box.center().y() - im.height() * k / 2, im.width() * k, im.height() * k), im)
-                p.restore()
+            if flat:
+                x, y = 10, 42 + self.LH * i
+                box = QRectF(x + 6, y + 4, side, side)
             else:
-                self.parcel(p, box.x(), box.y(), side, a.get("tone", "#C98B4B"))
+                x, y = 10 + self.CW * (i % cols), 40 + self.CH * (i // cols)
+                box = QRectF(x + (self.CW - side) / 2, y, side, side)
+            self.photo(p, box, a, raws.get(a["pic"]), pics)
             s, hot = self.label(a, today)
-            text(p, x + 4, y + side + 5, self.CW - 8, 18, s, 13, 600, c if hot else INK, C)
-            text(p, x + 6, y + side + 23, self.CW - 12, 17, a["name"], 12, color=DIM, align=C)
+            ink = QColor("#3DDC68") if a["stage"] == "done" else c if hot else INK
+            if flat:
+                tx, ww = box.right() + 12, w - box.right() - 12 - 20
+                names = paragraph(14, 500, ww, a["name"])
+                if len(names) > 2:
+                    names = [names[0], " ".join(names[1:])]
+                for j, t in enumerate(names):
+                    text(p, tx, y + 1 + 18 * j + (9 if len(names) == 1 else 0), ww, 18, t, 14, 500)
+                word = T(NAMES.get(a["stage"], "Ordinato"))
+                if a["stage"] in ("new", "sent") and a["due"]:
+                    word += f" · {s}" if (a["due"] - today).days < 0 else f" · {T('arriva' if (a['due'] - today).days < 7 else 'arriva il')} {s.lower() if i18n.lang() in ('it', 'fr', 'es') else s}"
+                text(p, tx, y + 38, ww, 18, word, 14 if o["bold"] else 13, 800 if o["bold"] else 500, ink if hot else INK if o["bold"] else DIM)
+                self.track_bar(p, tx, y + 60, ww, a["stage"], c)
+                if not ctx.preview:
+                    ctx.hit(x, y, w - 20, self.LH - 4, "item", a)
+                continue
+            text(p, x + 2, y + side + 4, self.CW - 4, 19, s, 15 if o["bold"] else 13, 800 if o["bold"] else 600, ink, C)
+            self.track_bar(p, box.x() + 4, y + side + 26, side - 8, a["stage"], c)
+            text(p, x + 6, y + side + 34, self.CW - 12, 17, a["name"], 12, color=DIM, align=C)
             if not ctx.preview:
                 ctx.hit(x, y - 4, self.CW, self.CH - 4, "item", a)
         if total > n:
@@ -565,3 +626,12 @@ class Pacchi(Kind):
 
 
 KIND = Pacchi()
+
+
+def check():
+    t, day = time.time(), date.today()
+    m = lambda stage, ago, *names: {"stage": stage, "order": "1", "ship": "", "due": day, "at": t - ago, "items": {n: n for n in names}, "host": "amazon.it"}
+    assert [a["stage"] for a in parcels([m("new", 9000, "a", "b"), m("sent", 8000, "a"), m("done", 300, "a")], day)] == ["done", "new"], "consegnato da poco"
+    assert [a["name"] for a in parcels([m("new", 9000, "a", "b"), m("done", 700, "a")], day)] == ["b"], "dopo dieci minuti sparisce"
+    assert not parcels([m("new", 9000, "a"), m("gone", 10, "a")], day), "annullato"
+    assert stage_of("Ordinati: \u201cUno\u201d e 1 altro articolo") == "new" and stage_of("Consegnati: 2") == "done"
