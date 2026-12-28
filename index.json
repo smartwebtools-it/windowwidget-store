@@ -1,38 +1,388 @@
 {
  "widgets": [
   {
-   "id": "cartella",
-   "version": "1.0.0",
-   "min": "1.4.0",
-   "file": "cartella/cartella-1.0.0.py",
-   "sha256": "5c76bd5ce1dacd6f7a15fa61c70145667abf56cbf873b8297653b58678c804d1",
+   "id": "pacchi",
+   "version": "2.0.0",
+   "min": "2.0.0",
+   "file": "pacchi/pacchi-2.0.0.py",
+   "sha256": "6de506144812ba10babe802015a1857a08dfc16baf9ac2f090184287fff2e860",
    "name": {
-    "it": "Cartella",
-    "en": "Folder",
-    "fr": "Dossier",
-    "es": "Carpeta",
-    "de": "Ordner"
+    "it": "Pacchi in arrivo",
+    "en": "Incoming parcels",
+    "fr": "Colis en route",
+    "es": "Paquetes en camino",
+    "de": "Pakete unterwegs"
    },
    "desc": {
-    "it": "I file di una cartella a tua scelta. Doppio clic e si aprono.",
-    "en": "The files in a folder you choose. Double-click to open them.",
-    "fr": "Les fichiers d’un dossier de votre choix. Double-cliquez pour les ouvrir.",
-    "es": "Los archivos de la carpeta que elijas. Doble clic para abrirlos.",
-    "de": "Die Dateien eines Ordners deiner Wahl. Doppelklick zum Öffnen."
+    "it": "Gli articoli Amazon in arrivo, con foto e data. Quando arrivano, spariscono da soli.",
+    "en": "Your incoming Amazon items, with photo and date. They disappear once delivered.",
+    "fr": "Vos articles Amazon en route, avec photo et date. Ils disparaissent une fois livrés.",
+    "es": "Tus artículos de Amazon en camino, con foto y fecha. Desaparecen al entregarse.",
+    "de": "Deine Amazon-Artikel unterwegs, mit Foto und Datum. Nach der Lieferung verschwinden sie."
    },
    "words": {
-    "it": "file documenti download desktop esplora aprire",
-    "en": "files documents downloads explorer open",
-    "fr": "fichiers documents téléchargements explorateur ouvrir",
-    "es": "archivos documentos descargas explorador abrir",
-    "de": "dateien dokumente downloads explorer öffnen"
+    "it": "amazon ordini spedizione consegna corriere tracciamento gmail",
+    "en": "amazon orders shipping delivery courier tracking gmail",
+    "fr": "amazon commandes livraison colis suivi gmail",
+    "es": "amazon pedidos envío entrega seguimiento gmail",
+    "de": "amazon bestellungen versand lieferung verfolgung gmail"
    },
    "preview": {
-    "it": "cartella/cartella-1.0.0-it.png",
-    "en": "cartella/cartella-1.0.0-en.png",
-    "fr": "cartella/cartella-1.0.0-fr.png",
-    "es": "cartella/cartella-1.0.0-es.png",
-    "de": "cartella/cartella-1.0.0-de.png"
+    "it": "pacchi/pacchi-2.0.0-it.png",
+    "en": "pacchi/pacchi-2.0.0-en.png",
+    "fr": "pacchi/pacchi-2.0.0-fr.png",
+    "es": "pacchi/pacchi-2.0.0-es.png",
+    "de": "pacchi/pacchi-2.0.0-de.png"
+   }
+  },
+  {
+   "id": "animaletti",
+   "version": "1.0.0",
+   "min": "2.0.0",
+   "file": "animaletti/animaletti-1.0.0.py",
+   "sha256": "9ac162de2e251a874e6bc3893375b1351057aad5be3b1182fe458db6514d4778",
+   "name": {
+    "it": "Animaletti",
+    "en": "Little pets",
+    "fr": "Petits animaux",
+    "es": "Mascotas",
+    "de": "Tierchen"
+   },
+   "desc": {
+    "it": "Un cucciolo che dorme quando il PC riposa e corre quando lavora. Accarezzalo!",
+    "en": "A pet that sleeps when the PC rests and runs when it works. Stroke it!",
+    "fr": "Un animal qui dort quand le PC se repose et court quand il travaille. Caressez-le !",
+    "es": "Una mascota que duerme cuando el PC descansa y corre cuando trabaja. ¡Acaríciala!",
+    "de": "Ein Tierchen, das schläft, wenn der PC ruht, und rennt, wenn er arbeitet. Streichle es!"
+   },
+   "words": {
+    "it": "gatto gattino cane coniglio panda volpe cucciolo cpu processore fusa divertente",
+    "en": "cat kitten dog rabbit panda fox pet cpu processor purr fun",
+    "fr": "chat chaton chien lapin panda renard animal processeur ronron drôle",
+    "es": "gato gatito perro conejo panda zorro mascota procesador ronroneo divertido",
+    "de": "katze kätzchen hund hase panda fuchs haustier prozessor schnurren spaß"
+   },
+   "preview": {
+    "it": "animaletti/animaletti-1.0.0-it.png",
+    "en": "animaletti/animaletti-1.0.0-en.png",
+    "fr": "animaletti/animaletti-1.0.0-fr.png",
+    "es": "animaletti/animaletti-1.0.0-es.png",
+    "de": "animaletti/animaletti-1.0.0-de.png"
+   }
+  },
+  {
+   "id": "pianta",
+   "version": "1.0.0",
+   "min": "2.0.0",
+   "file": "pianta/pianta-1.0.0.py",
+   "sha256": "a089c278bb7c87ec6a54f6fd91f8ebb1415e80fb808bce258f3e3079d01ab406",
+   "name": {
+    "it": "Pianta",
+    "en": "Plant",
+    "fr": "Plante",
+    "es": "Planta",
+    "de": "Pflanze"
+   },
+   "desc": {
+    "it": "Cresce ogni giorno e ha bisogno d'acqua. Quando ha sete, bevi anche tu.",
+    "en": "It grows every day and needs water. When it is thirsty, have a drink too.",
+    "fr": "Elle pousse chaque jour et a besoin d’eau. Quand elle a soif, buvez aussi.",
+    "es": "Crece cada día y necesita agua. Cuando tenga sed, bebe tú también.",
+    "de": "Sie wächst jeden Tag und braucht Wasser. Hat sie Durst, trink auch du."
+   },
+   "words": {
+    "it": "pianta fiore vaso acqua innaffiare bere crescita natura",
+    "en": "plant flower pot water drink growth nature",
+    "fr": "plante fleur pot eau arroser boire croissance nature",
+    "es": "planta flor maceta agua regar beber crecimiento naturaleza",
+    "de": "pflanze blume topf wasser gießen trinken wachstum natur"
+   },
+   "preview": {
+    "it": "pianta/pianta-1.0.0-it.png",
+    "en": "pianta/pianta-1.0.0-en.png",
+    "fr": "pianta/pianta-1.0.0-fr.png",
+    "es": "pianta/pianta-1.0.0-es.png",
+    "de": "pianta/pianta-1.0.0-de.png"
+   }
+  },
+  {
+   "id": "finestra",
+   "version": "1.0.0",
+   "min": "2.0.0",
+   "file": "finestra/finestra-1.0.0.py",
+   "sha256": "e064c0c4436009e6395af5724fc44e70859a5b126f8e7b2c64d30d4d31240f63",
+   "name": {
+    "it": "Finestra sul mondo",
+    "en": "Window on the world",
+    "fr": "Fenêtre sur le monde",
+    "es": "Ventana al mundo",
+    "de": "Fenster zur Welt"
+   },
+   "desc": {
+    "it": "Una webcam di un posto a caso nel mondo. Ogni ora cambia panorama.",
+    "en": "A webcam from a random place in the world. A new view every hour.",
+    "fr": "La webcam d’un lieu au hasard dans le monde. Une nouvelle vue chaque heure.",
+    "es": "La webcam de un lugar al azar del mundo. Cada hora cambia la vista.",
+    "de": "Eine Webcam von einem zufälligen Ort der Welt. Jede Stunde ein neuer Blick."
+   },
+   "words": {
+    "it": "webcam diretta viaggio panorama mondo città vulcano spiaggia neve",
+    "en": "webcam live travel view world city volcano beach snow",
+    "fr": "webcam direct voyage vue monde ville volcan plage neige",
+    "es": "webcam directo viaje vista mundo ciudad volcán playa nieve",
+    "de": "webcam live reise aussicht welt stadt vulkan strand schnee"
+   },
+   "preview": {
+    "it": "finestra/finestra-1.0.0-it.png",
+    "en": "finestra/finestra-1.0.0-en.png",
+    "fr": "finestra/finestra-1.0.0-fr.png",
+    "es": "finestra/finestra-1.0.0-es.png",
+    "de": "finestra/finestra-1.0.0-de.png"
+   }
+  },
+  {
+   "id": "agenda",
+   "version": "1.0.0",
+   "min": "2.0.0",
+   "file": "agenda/agenda-1.0.0.py",
+   "sha256": "479e0ab5813f98a63c3a68fcf10991c393904723625dbeca07213e5324509843",
+   "name": {
+    "it": "Agenda",
+    "en": "Agenda",
+    "fr": "Agenda",
+    "es": "Agenda",
+    "de": "Termine"
+   },
+   "desc": {
+    "it": "Gli impegni di oggi e di domani, dal tuo calendario online.",
+    "en": "Today's and tomorrow's events from your online calendar.",
+    "fr": "Les rendez-vous d’aujourd’hui et de demain, depuis votre agenda en ligne.",
+    "es": "Los compromisos de hoy y mañana, de tu calendario online.",
+    "de": "Die Termine von heute und morgen aus deinem Online-Kalender."
+   },
+   "words": {
+    "it": "calendario impegni appuntamenti eventi google outlook apple riunioni",
+    "en": "calendar events appointments google outlook apple meetings",
+    "fr": "calendrier rendez-vous événements google outlook apple réunions",
+    "es": "calendario citas eventos google outlook apple reuniones",
+    "de": "kalender termine ereignisse google outlook apple besprechungen"
+   },
+   "preview": {
+    "it": "agenda/agenda-1.0.0-it.png",
+    "en": "agenda/agenda-1.0.0-en.png",
+    "fr": "agenda/agenda-1.0.0-fr.png",
+    "es": "agenda/agenda-1.0.0-es.png",
+    "de": "agenda/agenda-1.0.0-de.png"
+   }
+  },
+  {
+   "id": "squadra",
+   "version": "1.0.0",
+   "min": "2.0.0",
+   "file": "squadra/squadra-1.0.0.py",
+   "sha256": "5a11cdba19311183e546c81b80b000feaf77ea924c2cb9badd9dbf7e1e4b44c8",
+   "name": {
+    "it": "La tua squadra",
+    "en": "Your team",
+    "fr": "Votre équipe",
+    "es": "Tu equipo",
+    "de": "Dein Team"
+   },
+   "desc": {
+    "it": "La prossima partita e il risultato in diretta. Al gol si illumina.",
+    "en": "The next match and the live score. It lights up at every goal.",
+    "fr": "Le prochain match et le score en direct. Il s’illumine à chaque but.",
+    "es": "El próximo partido y el resultado en directo. Se ilumina con cada gol.",
+    "de": "Das nächste Spiel und der Live-Stand. Bei jedem Tor leuchtet es auf."
+   },
+   "words": {
+    "it": "calcio partita risultato gol serie a campionato champions genoa juventus inter milan",
+    "en": "football soccer match score goal league champions premier",
+    "fr": "football match score but championnat ligue champions",
+    "es": "fútbol partido resultado gol liga champions",
+    "de": "fußball spiel ergebnis tor bundesliga champions"
+   },
+   "preview": {
+    "it": "squadra/squadra-1.0.0-it.png",
+    "en": "squadra/squadra-1.0.0-en.png",
+    "fr": "squadra/squadra-1.0.0-fr.png",
+    "es": "squadra/squadra-1.0.0-es.png",
+    "de": "squadra/squadra-1.0.0-de.png"
+   }
+  },
+  {
+   "id": "notizie",
+   "version": "1.0.0",
+   "min": "2.0.0",
+   "file": "notizie/notizie-1.0.0.py",
+   "sha256": "a63a4b48cd4ef5ad7087112c0dadbd5ededf4a2ca4dd1eb8949d9f19ba0712fd",
+   "name": {
+    "it": "Ultime notizie",
+    "en": "Latest news",
+    "fr": "Dernières infos",
+    "es": "Últimas noticias",
+    "de": "Aktuelle Nachrichten"
+   },
+   "desc": {
+    "it": "I titoli del momento scorrono piano. Clicca e leggi l'articolo.",
+    "en": "The latest headlines scroll slowly. Click to read the story.",
+    "fr": "Les titres du moment défilent lentement. Cliquez pour lire l’article.",
+    "es": "Los titulares del momento pasan despacio. Haz clic para leer el artículo.",
+    "de": "Die aktuellen Schlagzeilen laufen langsam durch. Klick öffnet den Artikel."
+   },
+   "words": {
+    "it": "notizie giornale titoli attualità cronaca ansa news",
+    "en": "news newspaper headlines current affairs bbc",
+    "fr": "infos journal titres actualité france 24",
+    "es": "noticias periódico titulares actualidad el país",
+    "de": "nachrichten zeitung schlagzeilen aktuell tagesschau"
+   },
+   "preview": {
+    "it": "notizie/notizie-1.0.0-it.png",
+    "en": "notizie/notizie-1.0.0-en.png",
+    "fr": "notizie/notizie-1.0.0-fr.png",
+    "es": "notizie/notizie-1.0.0-es.png",
+    "de": "notizie/notizie-1.0.0-de.png"
+   }
+  },
+  {
+   "id": "convertitore",
+   "version": "1.0.0",
+   "min": "2.0.0",
+   "file": "convertitore/convertitore-1.0.0.py",
+   "sha256": "3072ac61ab33f964d6df7421b98859b4d2bce6a847cf23b64a59481430151f34",
+   "name": {
+    "it": "Convertitore",
+    "en": "Converter",
+    "fr": "Convertisseur",
+    "es": "Conversor",
+    "de": "Umrechner"
+   },
+   "desc": {
+    "it": "Euro in dollari, chili in libbre, gradi in Fahrenheit: scrivi e lo sai.",
+    "en": "Euros to dollars, kilos to pounds, Celsius to Fahrenheit: type and you know.",
+    "fr": "Euros en dollars, kilos en livres, degrés en Fahrenheit : écrivez, c’est fait.",
+    "es": "Euros a dólares, kilos a libras, grados a Fahrenheit: escribe y listo.",
+    "de": "Euro in Dollar, Kilo in Pfund, Grad in Fahrenheit: eintippen, fertig."
+   },
+   "words": {
+    "it": "euro dollari sterline cambio valuta chili libbre chilometri miglia gradi fahrenheit misure",
+    "en": "euro dollars pounds exchange currency kilos kilometers miles degrees fahrenheit units",
+    "fr": "euro dollars livres change devise kilos kilomètres miles degrés fahrenheit mesures",
+    "es": "euro dólares libras cambio divisa kilos kilómetros millas grados fahrenheit medidas",
+    "de": "euro dollar pfund wechselkurs währung kilo kilometer meilen grad fahrenheit einheiten"
+   },
+   "preview": {
+    "it": "convertitore/convertitore-1.0.0-it.png",
+    "en": "convertitore/convertitore-1.0.0-en.png",
+    "fr": "convertitore/convertitore-1.0.0-fr.png",
+    "es": "convertitore/convertitore-1.0.0-es.png",
+    "de": "convertitore/convertitore-1.0.0-de.png"
+   }
+  },
+  {
+   "id": "occhi",
+   "version": "1.0.0",
+   "min": "2.0.0",
+   "file": "occhi/occhi-1.0.0.py",
+   "sha256": "8ace6b7ea7135d4b9212f18d8868b9564274a325d41b19712ba34e33209ff265",
+   "name": {
+    "it": "Occhi",
+    "en": "Eyes",
+    "fr": "Yeux",
+    "es": "Ojos",
+    "de": "Augen"
+   },
+   "desc": {
+    "it": "Due occhioni che seguono il mouse. Se lo muovi velocissimo vanno in tilt.",
+    "en": "Two big eyes that follow the mouse. Move it very fast and they go dizzy.",
+    "fr": "Deux grands yeux qui suivent la souris. Allez très vite et ils ont le tournis.",
+    "es": "Dos ojazos que siguen el ratón. Si lo mueves muy rápido, se marean.",
+    "de": "Zwei große Augen folgen der Maus. Bei wildem Tempo wird ihnen schwindelig."
+   },
+   "words": {
+    "it": "occhi sguardo mouse cursore divertente buffo",
+    "en": "eyes look mouse cursor fun funny",
+    "fr": "yeux regard souris curseur drôle amusant",
+    "es": "ojos mirada ratón cursor divertido gracioso",
+    "de": "augen blick maus zeiger lustig spaß"
+   },
+   "preview": {
+    "it": "occhi/occhi-1.0.0-it.png",
+    "en": "occhi/occhi-1.0.0-en.png",
+    "fr": "occhi/occhi-1.0.0-fr.png",
+    "es": "occhi/occhi-1.0.0-es.png",
+    "de": "occhi/occhi-1.0.0-de.png"
+   }
+  },
+  {
+   "id": "stato",
+   "version": "1.0.0",
+   "min": "2.0.0",
+   "file": "stato/stato-1.0.0.py",
+   "sha256": "03e00e1ec9fa835bf38b31d7f6b2fdf6e263ef07289d742591445d126ce35e6a",
+   "name": {
+    "it": "Sta funzionando?",
+    "en": "Is it working?",
+    "fr": "Ça marche ?",
+    "es": "¿Funciona?",
+    "de": "Geht es gerade?"
+   },
+   "desc": {
+    "it": "WhatsApp, Instagram, Gmail e gli altri: rispondono o sono in tilt?",
+    "en": "WhatsApp, Instagram, Gmail and more: are they up or down?",
+    "fr": "WhatsApp, Instagram, Gmail et les autres : en ligne ou en panne ?",
+    "es": "WhatsApp, Instagram, Gmail y otros: ¿responden o están caídos?",
+    "de": "WhatsApp, Instagram, Gmail und mehr: erreichbar oder gestört?"
+   },
+   "words": {
+    "it": "servizi down tilt offline internet whatsapp instagram gmail youtube stato problemi",
+    "en": "services down outage offline internet whatsapp instagram gmail youtube status problems",
+    "fr": "services panne hors ligne internet whatsapp instagram gmail youtube état problèmes",
+    "es": "servicios caída fallo internet whatsapp instagram gmail youtube estado problemas",
+    "de": "dienste störung ausfall offline internet whatsapp instagram gmail youtube status probleme"
+   },
+   "preview": {
+    "it": "stato/stato-1.0.0-it.png",
+    "en": "stato/stato-1.0.0-en.png",
+    "fr": "stato/stato-1.0.0-fr.png",
+    "es": "stato/stato-1.0.0-es.png",
+    "de": "stato/stato-1.0.0-de.png"
+   }
+  },
+  {
+   "id": "tempopc",
+   "version": "1.0.0",
+   "min": "2.0.0",
+   "file": "tempopc/tempopc-1.0.0.py",
+   "sha256": "c5612aae17c37177f1766a9284d7964cba2389d8e4921c4083ffaf055000ba31",
+   "name": {
+    "it": "Tempo al PC",
+    "en": "PC time",
+    "fr": "Temps sur le PC",
+    "es": "Tiempo en el PC",
+    "de": "Zeit am PC"
+   },
+   "desc": {
+    "it": "Quante ore stai al computer. Ogni tanto ti dice di fare una pausa.",
+    "en": "How many hours you spend at the computer. Now and then it suggests a break.",
+    "fr": "Combien d’heures vous passez sur l’ordinateur, avec des pauses conseillées.",
+    "es": "Cuántas horas pasas en el ordenador. De vez en cuando te propone una pausa.",
+    "de": "Wie viele Stunden du am Computer sitzt. Ab und zu schlägt es eine Pause vor."
+   },
+   "words": {
+    "it": "ore tempo schermo pausa occhi riposo uso computer",
+    "en": "hours time screen break eyes rest usage computer",
+    "fr": "heures temps écran pause yeux repos utilisation ordinateur",
+    "es": "horas tiempo pantalla pausa ojos descanso uso ordenador",
+    "de": "stunden zeit bildschirm pause augen erholung nutzung computer"
+   },
+   "preview": {
+    "it": "tempopc/tempopc-1.0.0-it.png",
+    "en": "tempopc/tempopc-1.0.0-en.png",
+    "fr": "tempopc/tempopc-1.0.0-fr.png",
+    "es": "tempopc/tempopc-1.0.0-es.png",
+    "de": "tempopc/tempopc-1.0.0-de.png"
    }
   },
   {
@@ -71,6 +421,41 @@
    }
   },
   {
+   "id": "cartella",
+   "version": "1.0.0",
+   "min": "1.4.0",
+   "file": "cartella/cartella-1.0.0.py",
+   "sha256": "5c76bd5ce1dacd6f7a15fa61c70145667abf56cbf873b8297653b58678c804d1",
+   "name": {
+    "it": "Cartella",
+    "en": "Folder",
+    "fr": "Dossier",
+    "es": "Carpeta",
+    "de": "Ordner"
+   },
+   "desc": {
+    "it": "I file di una cartella a tua scelta. Doppio clic e si aprono.",
+    "en": "The files in a folder you choose. Double-click to open them.",
+    "fr": "Les fichiers d’un dossier de votre choix. Double-cliquez pour les ouvrir.",
+    "es": "Los archivos de la carpeta que elijas. Doble clic para abrirlos.",
+    "de": "Die Dateien eines Ordners deiner Wahl. Doppelklick zum Öffnen."
+   },
+   "words": {
+    "it": "file documenti download desktop esplora aprire",
+    "en": "files documents downloads explorer open",
+    "fr": "fichiers documents téléchargements explorateur ouvrir",
+    "es": "archivos documentos descargas explorador abrir",
+    "de": "dateien dokumente downloads explorer öffnen"
+   },
+   "preview": {
+    "it": "cartella/cartella-1.0.0-it.png",
+    "en": "cartella/cartella-1.0.0-en.png",
+    "fr": "cartella/cartella-1.0.0-fr.png",
+    "es": "cartella/cartella-1.0.0-es.png",
+    "de": "cartella/cartella-1.0.0-de.png"
+   }
+  },
+  {
    "id": "monitor",
    "version": "1.0.1",
    "min": "1.4.0",
@@ -103,41 +488,6 @@
     "fr": "monitor/monitor-1.0.1-fr.png",
     "es": "monitor/monitor-1.0.1-es.png",
     "de": "monitor/monitor-1.0.1-de.png"
-   }
-  },
-  {
-   "id": "pacchi",
-   "version": "1.0.1",
-   "min": "1.4.1",
-   "file": "pacchi/pacchi-1.0.1.py",
-   "sha256": "e6a5f6d2d25527eb22379ff472e848e41cf2f440a70fca4636aebff94509ece1",
-   "name": {
-    "it": "Pacchi in arrivo",
-    "en": "Incoming parcels",
-    "fr": "Colis en route",
-    "es": "Paquetes en camino",
-    "de": "Pakete unterwegs"
-   },
-   "desc": {
-    "it": "Gli articoli Amazon in arrivo, con foto e data. Quando arrivano, spariscono da soli.",
-    "en": "Your incoming Amazon items, with photo and date. They disappear once delivered.",
-    "fr": "Vos articles Amazon en route, avec photo et date. Ils disparaissent une fois livrés.",
-    "es": "Tus artículos de Amazon en camino, con foto y fecha. Desaparecen al entregarse.",
-    "de": "Deine Amazon-Artikel unterwegs, mit Foto und Datum. Nach der Lieferung verschwinden sie."
-   },
-   "words": {
-    "it": "amazon ordini spedizione consegna corriere tracciamento gmail",
-    "en": "amazon orders shipping delivery courier tracking gmail",
-    "fr": "amazon commandes livraison colis suivi gmail",
-    "es": "amazon pedidos envío entrega seguimiento gmail",
-    "de": "amazon bestellungen versand lieferung verfolgung gmail"
-   },
-   "preview": {
-    "it": "pacchi/pacchi-1.0.1-it.png",
-    "en": "pacchi/pacchi-1.0.1-en.png",
-    "fr": "pacchi/pacchi-1.0.1-fr.png",
-    "es": "pacchi/pacchi-1.0.1-es.png",
-    "de": "pacchi/pacchi-1.0.1-de.png"
    }
   }
  ]
