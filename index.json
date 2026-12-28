@@ -72,10 +72,10 @@
   },
   {
    "id": "pianta",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "min": "2.0.0",
-   "file": "pianta/pianta-1.0.0.py",
-   "sha256": "a089c278bb7c87ec6a54f6fd91f8ebb1415e80fb808bce258f3e3079d01ab406",
+   "file": "pianta/pianta-1.1.0.py",
+   "sha256": "4a3eb445592f3b05186d2ba70a582823f267c703687941ef24130cf0bcc52391",
    "name": {
     "it": "Pianta",
     "en": "Plant",
@@ -84,11 +84,11 @@
     "de": "Pflanze"
    },
    "desc": {
-    "it": "Cresce ogni giorno e ha bisogno d'acqua. Quando ha sete, bevi anche tu.",
-    "en": "It grows every day and needs water. When it is thirsty, have a drink too.",
-    "fr": "Elle pousse chaque jour et a besoin d’eau. Quand elle a soif, buvez aussi.",
-    "es": "Crece cada día y necesita agua. Cuando tenga sed, bebe tú también.",
-    "de": "Sie wächst jeden Tag und braucht Wasser. Hat sie Durst, trink auch du."
+    "it": "Innaffiala quando ha sete e cresce. Intanto conta quanti bicchieri bevi.",
+    "en": "Water it when it is thirsty and it grows. It also counts the glasses you drink.",
+    "fr": "Arrosez-la quand elle a soif et elle pousse. Elle compte aussi vos verres.",
+    "es": "Riégala cuando tenga sed y crecerá. También cuenta los vasos que bebes.",
+    "de": "Gieß sie, wenn sie Durst hat, dann wächst sie. Sie zählt auch deine Gläser."
    },
    "words": {
     "it": "pianta fiore vaso acqua innaffiare bere crescita natura",
@@ -98,11 +98,11 @@
     "de": "pflanze blume topf wasser gießen trinken wachstum natur"
    },
    "preview": {
-    "it": "pianta/pianta-1.0.0-it.png",
-    "en": "pianta/pianta-1.0.0-en.png",
-    "fr": "pianta/pianta-1.0.0-fr.png",
-    "es": "pianta/pianta-1.0.0-es.png",
-    "de": "pianta/pianta-1.0.0-de.png"
+    "it": "pianta/pianta-1.1.0-it.png",
+    "en": "pianta/pianta-1.1.0-en.png",
+    "fr": "pianta/pianta-1.1.0-fr.png",
+    "es": "pianta/pianta-1.1.0-es.png",
+    "de": "pianta/pianta-1.1.0-de.png"
    }
   },
   {
