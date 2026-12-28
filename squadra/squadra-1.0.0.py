@@ -105,14 +105,18 @@ class Matches(Source):
         self.app, self.data, self.logos, self.fresh = app, {}, {}, {}
 
     def logo(self, url):
-        if url.startswith("https://a.espncdn.com/") and url not in self.logos:
+        """Prima lo stemma per gli sfondi scuri, poi quello normale."""
+        if not url.startswith("https://a.espncdn.com/") or url in self.logos:
+            return
+        for u in dict.fromkeys((url.replace("/soccer/500/", "/soccer/500-dark/"), url)):
             try:
-                with urllib.request.urlopen(url + ("&" if "?" in url else "?") + "h=100&w=100" if "/combiner/" in url else url, timeout=10) as r:
+                with urllib.request.urlopen(u, timeout=10) as r:
                     im = QImage.fromData(r.read(3_000_000))
-                if not im.isNull():
-                    self.logos[url] = im.scaled(120, 120, Qt.KeepAspectRatio, Qt.SmoothTransformation)
             except (OSError, ValueError):
-                pass
+                continue
+            if not im.isNull():
+                self.logos[url] = im.scaled(120, 120, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                return
 
     def plan(self, team):
         """Le partite che vengono, l'ultima giocata e quella in corso."""
