@@ -59,6 +59,7 @@ class Occhi(Kind):
         t = (now - st.get("blink", -9)) / .22
         lid = 1 if asleep else 1 - abs(1 - 2 * t) if 0 <= t <= 1 else 0
         lid = round(st.get("lid", 0) + (lid - st.get("lid", 0)) * (1 - math.exp(-(4 if asleep else 45) * dt)), 3)
+        lid = 1 if lid > .96 else lid
         st.update(look=look, lid=lid, asleep=asleep)
         return old != (look, lid, st.get("dizzy", 0) > now, asleep) or st.get("dizzy", 0) > now or asleep and lid > .9
 
@@ -96,7 +97,7 @@ class Occhi(Kind):
             p.drawEllipse(QPointF(cx + 6, cy + 6), 2.6, 2.6)
             if lid > .01:  # la palpebra scende dall'alto, quella sotto sale un poco
                 skin = QColor("#F1B98F")
-                yy, up = y - RY + 1.42 * RY * lid, y + RY - .58 * RY * lid
+                yy, up = y - RY + 1.5 * RY * lid, y + RY - .64 * RY * lid
                 q = QPainterPath(QPointF(x - RX - 4, up - 10))
                 q.quadTo(QPointF(x, up + 12), QPointF(x + RX + 4, up - 10))
                 q.lineTo(x + RX + 4, y + RY + 4)
