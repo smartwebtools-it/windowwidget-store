@@ -1,6 +1,41 @@
 {
  "widgets": [
   {
+   "id": "capsula",
+   "version": "1.0.0",
+   "min": "2.2.0",
+   "file": "capsula/capsula-1.0.0.py",
+   "sha256": "7f6bdbddd3099fe9fff1508cdd1ab5c960ebb7d5ab84f3bdea5c702bab4c94f9",
+   "name": {
+    "it": "Capsula del tempo 2027",
+    "en": "Time capsule 2027",
+    "fr": "Capsule temporelle 2027",
+    "es": "Cápsula del tiempo 2027",
+    "de": "Zeitkapsel 2027"
+   },
+   "desc": {
+    "it": "Scrivi i tuoi obiettivi del 2027. Dal giorno dopo si nasconde e torna il 31 dicembre, nello stesso punto.",
+    "en": "Write your goals for 2027. The next day it hides, and it returns on 31 December in the same spot.",
+    "fr": "Écrivez vos objectifs pour 2027. Le lendemain, elle se cache et revient le 31 décembre, au même endroit.",
+    "es": "Escribe tus objetivos de 2027. Al día siguiente se oculta y vuelve el 31 de diciembre, en el mismo sitio.",
+    "de": "Schreib deine Ziele für 2027 auf. Am nächsten Tag verschwindet sie und kommt am 31. Dezember an dieselbe Stelle zurück."
+   },
+   "words": {
+    "it": "obiettivi propositi anno nuovo capodanno 2027 capsula tempo sorpresa ricordo",
+    "en": "goals resolutions new year 2027 time capsule surprise memory",
+    "fr": "objectifs résolutions nouvel an 2027 capsule temps surprise souvenir",
+    "es": "objetivos propósitos año nuevo 2027 cápsula tiempo sorpresa recuerdo",
+    "de": "ziele vorsätze neujahr silvester 2027 zeitkapsel überraschung erinnerung"
+   },
+   "preview": {
+    "it": "capsula/capsula-1.0.0-it.png",
+    "en": "capsula/capsula-1.0.0-en.png",
+    "fr": "capsula/capsula-1.0.0-fr.png",
+    "es": "capsula/capsula-1.0.0-es.png",
+    "de": "capsula/capsula-1.0.0-de.png"
+   }
+  },
+  {
    "id": "pacchi",
    "version": "2.0.0",
    "min": "2.0.0",
